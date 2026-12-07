@@ -188,6 +188,7 @@ void StartMotorTask(void *argument)
   uint16_t readFailures = 0; // Counts the number of consecutive failed AS5600 reads
 
   osMutexAcquire(i2cMutexHandle, osWaitForever);
+  AS5600_Initialize(); 
   HAL_StatusTypeDef status = AS5600_ReadAngle(&angle);
   osMutexRelease(i2cMutexHandle);
 

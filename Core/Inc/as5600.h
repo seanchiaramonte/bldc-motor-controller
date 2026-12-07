@@ -18,4 +18,10 @@
 */
 HAL_StatusTypeDef AS5600_ReadAngle(uint16_t *angle); 
 
+/**
+ * @brief Configures the AS5600's slow filter to 2x for low-latency angle readings.
+ * @return HAL status of the I2C write.
+ */
+HAL_StatusTypeDef AS5600_Initialize(void);
+
 #endif /* AS5600_H */
