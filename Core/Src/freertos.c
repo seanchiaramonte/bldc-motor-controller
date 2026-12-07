@@ -17,6 +17,7 @@
   */
 /* USER CODE END Header */
 
+
 /* Includes ------------------------------------------------------------------*/
 #include "FreeRTOS.h"
 #include "task.h"
@@ -267,13 +268,14 @@ void StartMotorTask(void *argument)
       float dutyCycle;
       dutyCycle = PID_Update(&speedPID, mutexTargetRPM, RPM, dt);
 
-      // Clamps dutyCycle to 40% if actual RPM is less than 80% of targetRPM to prevent the motor from drawing too much current on startup
-      if (RPM < (mutexTargetRPM * 0.8f) && dutyCycle > 40.0f) {
-        dutyCycle = 40.0f;
+      // Clamps dutyCycle to 25% if actual RPM is less than 80% of targetRPM to prevent the motor from drawing too much current on startup
+      if (RPM < (mutexTargetRPM * 0.8f) && RPM < 300.0f && dutyCycle > 25.0f) {
+        dutyCycle = 25.0f;
       } 
 
       // Wraps sector because adding LEAD can produce out of bounds values like 6 or 7
-      Motor_ApplyCommutation(((Encoder_GetSector() + LEAD) % 6), dutyCycle);
+      uint16_t sector = (Encoder_GetSector() + LEAD) % 6;
+      Motor_ApplyCommutation(sector, dutyCycle);
 
       // Sets previousPidTick for next iteration's dt calculation
       previousPidTick = currentPidTick;
