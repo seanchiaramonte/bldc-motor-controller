@@ -77,6 +77,8 @@ def ble_notification_handler(sender, data):
             if not line: # Skips empty lines
                 continue
 
+            print(line)
+
             # Empty dictionary to hold the motor data values
             motor_data = {}
 
@@ -153,7 +155,7 @@ def build_gui():
     slider_display = tk.StringVar(value="RPM: 0")
     tk.Label(root, textvariable=slider_display, font=("Arial", 14)).pack(pady=10) # Displays the target RPM value while the slider is being moved
 
-    rpm_slider = ttk.Scale(root, from_=0, to=1000, orient='horizontal', command=slide_display) # Slider for target RPM
+    rpm_slider = ttk.Scale(root, from_=0, to=800, orient='horizontal', command=slide_display) # Slider for target RPM
     rpm_slider.pack(pady=2)
 
     # Sets RPM according to the slider value
