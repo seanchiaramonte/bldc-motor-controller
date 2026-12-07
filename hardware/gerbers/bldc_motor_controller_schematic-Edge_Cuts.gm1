@@ -1,0 +1,23 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.3*%
+%TF.CreationDate,2026-10-25T12:26:12-04:00*%
+%TF.ProjectId,bldc_motor_controller_schematic,626c6463-5f6d-46f7-946f-725f636f6e74,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Profile,NP*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.3) date 2026-10-25 12:26:12*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%TA.AperFunction,Profile*%
+%ADD10C,0.050000*%
+%TD*%
+G04 APERTURE END LIST*
+D10*
+X85000000Y-63000000D02*
+X200000000Y-63000000D01*
+X200000000Y-152000000D01*
+X85000000Y-152000000D01*
+X85000000Y-63000000D01*
+M02*
