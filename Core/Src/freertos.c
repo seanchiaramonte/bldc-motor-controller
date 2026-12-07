@@ -52,7 +52,6 @@ volatile uint16_t systemFault; // Set by monitorTask and motorTask
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-// Temporary definitions
 #define LEAD 2 // Starts at 120 degrees and decays to 60 degrees as rotor sweeps through sector (average 90 degrees)
 
 // 700 mA fault threshold
@@ -268,7 +267,7 @@ void StartMotorTask(void *argument)
       float dutyCycle;
       dutyCycle = PID_Update(&speedPID, mutexTargetRPM, RPM, dt);
 
-      // Clamps dutyCycle to 25% if actual RPM is less than 80% of targetRPM to prevent the motor from drawing too much current on startup
+      // Clamps dutyCycle to 25% below 300 RPM if RPM is less than 80% of targetRPM to prevent an overcurrent fault on startup
       if (RPM < (mutexTargetRPM * 0.8f) && RPM < 300.0f && dutyCycle > 25.0f) {
         dutyCycle = 25.0f;
       } 

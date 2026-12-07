@@ -61,7 +61,7 @@ BluetoothCommand_t Bluetooth_Update(float *rpm)
     if (strncmp(localBuffer, "RPM:", 4) == 0) { // Compares the first 4 characters of localBuffer against RPM: which should match
         float localRPM = atof(localBuffer + 4); // Pointer to 4 characters into localBuffer where the number starts
 
-        if (localRPM >= 0.0f && localRPM <= 800.0f) { // 800 is a placeholder until actual RPM max is measured 
+        if (localRPM >= 0.0f && localRPM <= 800.0f) { // 800 keeps current well below the 700 mA overcurrent threshold
             *rpm = localRPM;
             return Bluetooth_RPM;
         }

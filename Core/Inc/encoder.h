@@ -26,11 +26,11 @@ void Encoder_Initialize(uint16_t currentAngle);
  * function applies a low-pass filter to the rawRPM value, converts the mechanical angle into electrical angle while accounting for offset 
  * and offset rollover, and determines the commutation sector. Results of these calculations are stored in static global variables.
  * 
- * @param currentAngle The raw angle (0-4095) read from the AS5600, obtained through an AS5600_ReadAngle() call from the MotorControlTask.
+ * @param currentAngle The raw angle (0-4095) read from the AS5600, obtained through an AS5600_ReadAngle() call from the motor task in freertos.c.
  * 
- * @note HAL_TIM_Base_Start(&htim2) needs to be called before Encoder_Initialize() in main.c.
+ * @note HAL_TIM_Base_Start(&htim2) needs to be called before the motor task in freertos.c.
  * 
- * @warning This function must only be called once per iteration and only from MotorControlTask.
+ * @warning This function must only be called once per iteration and only from the motor task in freertos.c.
  */
 void Encoder_Update(uint16_t currentAngle);
 

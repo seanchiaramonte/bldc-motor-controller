@@ -4,7 +4,7 @@
 void PID_Initialize(PID_t *speedPID)
 {
     // Tuned by observing RPM and duty ripple in CoolTerm
-    speedPID->kp = 0.05f; // Half the 0.8 ceiling (where RPM overshoots and duty shoots to 0) which gives ample room for load changes
+    speedPID->kp = 0.05f; // 0.05 becuase higher values oscillated once the motor was mounted on the carrier
     speedPID->ki = 0.25f; // Reduces steady state error, holding ~+/-3 RPM around target
     speedPID->kd = 0.0f; // No kd term yet because overshoot is not significant
     speedPID->integral = 0.0f;
@@ -58,7 +58,7 @@ float PID_Update(PID_t *speedPID, float targetRPM, float actualRPM, float dt)
     float I = speedPID->integral;
 
     // Calculates D term
-    float D = speedPID->kd * -(actualRPM - speedPID->previousRPM) / dt; // dt value passed from the MotorControlTask in main.c
+    float D = speedPID->kd * -(actualRPM - speedPID->previousRPM) / dt; // dt value passed from the motor task in freertos.c
     speedPID->previousRPM = actualRPM;
 
     // Adds all terms

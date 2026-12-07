@@ -2,7 +2,7 @@
 #include "encoder.h"
 
 #define POLE_PAIRS 7
-#define ALPHA 0.5f // was 0.2: less extra smoothing needed with the longer window, keeps total lag similar
+#define ALPHA 0.5f // less extra smoothing needed with the longer window, keeps total lag similar
 
 // One of the detents measured by forcing sector 0 at 10% duty cycle and reading the settled angle.
 // Any of the other 6 detents could also be used
@@ -10,7 +10,7 @@
 
 // Larger minimums increase the change in encoder counts measured so an error of +/-1 has less impact on RPM
 // Lag also increases because speed can't be reported until the window is finished
-#define DT_US_MIN 10000 // was 2000: 10 ms window, ~5x finer RPM resolution
+#define DT_US_MIN 10000 // 10 ms window, ~5x finer RPM resolution
 
 static uint16_t previousAngle = 0;
 static uint32_t previousTick = 0;
